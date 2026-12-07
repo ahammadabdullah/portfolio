@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import VersionSwitcher from "@/components/VersionSwitcher";
 import { MotionProvider } from "@/providers/MotionProvider";
 
 const inter = Inter({
@@ -149,7 +148,6 @@ export default function RootLayout({
       </head>
       <body className="bg-[--color-base] text-[--color-text-primary] min-h-screen">
         <MotionProvider>
-          <VersionSwitcher />
           {children}
         </MotionProvider>
       </body>
