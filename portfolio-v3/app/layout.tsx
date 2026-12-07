@@ -38,6 +38,8 @@ export const metadata: Metadata = {
     "TypeScript developer",
     "React developer",
     "Node.js developer",
+    "DevOps engineer",
+    "AWS DigitalOcean deployment",
     "AI-augmented development",
     "responsible AI development",
     "clean code architecture",
@@ -112,6 +114,9 @@ const personSchema = {
     "React",
     "Node.js",
     "Supabase",
+    "AWS",
+    "DigitalOcean",
+    "DevOps",
     "AI-augmented development",
   ],
 };

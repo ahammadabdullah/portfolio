@@ -14,7 +14,7 @@ export interface AITool {
 }
 
 export const bio =
-  "Full Stack Developer based in Dhaka, Bangladesh. Currently building web applications at Rangs Group, working across the stack with Next.js, TypeScript, and Node.js. I use AI tools daily — and I review everything they produce before it ships.";
+  "Full Stack Developer based in Dhaka, Bangladesh. Currently at Rangs Group, building web applications across the stack with Next.js, TypeScript, and Node.js — and running the infrastructure they live on across AWS and DigitalOcean. I use AI tools daily — and I review everything they produce before it ships.";
 
 export const experienceData: Experience[] = [
   {
@@ -22,8 +22,12 @@ export const experienceData: Experience[] = [
     company: "Rangs Group",
     duration: "Mar 2026 — Present",
     description:
-      "Develop and maintain multiple web applications across the full stack, delivering solutions that meet business requirements.",
-    technologies: ["React", "Next.js", "Node.js", "PostgreSQL", "Gemini", "GSAP", "PHP"],
+      "Develop and maintain multiple web applications across the full stack, and own the DevOps side: setting up, deploying and maintaining them on AWS and DigitalOcean.",
+    outcomes: [
+      "Built 3 internal tools — retail operations, a distribution ERP and a dealer management system — plus the company's EV commerce site, all running in production",
+      "Set up and maintain multiple applications across AWS and DigitalOcean — provisioning, deployment and ongoing maintenance",
+    ],
+    technologies: ["React", "Next.js", "Node.js", "PostgreSQL", "AWS", "DigitalOcean", "Gemini", "GSAP", "PHP"],
   },
   {
     title: "Jr Full Stack Developer",
@@ -32,8 +36,8 @@ export const experienceData: Experience[] = [
     description:
       "Build and maintain client-facing web applications across the full stack. Collaborate directly with clients to scope features and deliver production-ready code.",
     outcomes: [
-      "Delivered Nirbhik.io insurance platform from scratch — schema-driven form engine handling 8+ form types",
-      "Built Sellto digital store platform on Supabase with multi-tenant RLS and Stripe integration",
+      "Delivered an insurance aggregation platform from scratch — schema-driven form engine handling 8+ form types",
+      "Built a multi-tenant digital store platform on Supabase with row-level security and Stripe integration",
       "Maintained multiple concurrent client projects with zero downtime deployments",
     ],
     technologies: ["Next.js", "TypeScript", "React", "Node.js", "MongoDB", "Supabase", "Tailwind CSS"],
@@ -64,6 +68,7 @@ export const aiToolsData: AITool[] = [
 export const skillsData = {
   frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Zustand", "Redux"],
   backend: ["Node.js", "Express.js", "PostgreSQL", "MongoDB", "Supabase", "Prisma", "REST APIs"],
-  tools: ["Git", "Docker", "Vercel", "Figma", "Postman"],
+  devops: ["AWS", "DigitalOcean", "Docker", "Vercel"],
+  tools: ["Git", "Figma", "Postman"],
   ai: ["Claude", "GitHub Copilot", "Codex (GPT-4o)"],
 };
