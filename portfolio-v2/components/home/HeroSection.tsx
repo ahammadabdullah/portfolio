@@ -1,7 +1,7 @@
 "use client";
 
 import { m } from "@/providers/MotionProvider";
-import { FaGithub, FaLinkedin, FaDownload } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { SiHackerrank, SiCodechef } from "react-icons/si";
 
 const socialLinks = [
@@ -141,16 +141,6 @@ const HeroSection: React.FC<HeroSectionProps> = ({ heroInView }) => {
           variants={itemVariants}
           className="flex flex-wrap justify-center gap-4 mb-12"
         >
-          <m.a
-            href="/Ahammad_Abdullah_fullstack.pdf"
-            download
-            className="btn-primary-dev px-6 py-3 rounded-lg font-medium flex items-center space-x-2 glow-dev"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <FaDownload className="w-4 h-4" />
-            <span>$ download --resume</span>
-          </m.a>
           <m.a
             href="/projects"
             className="btn-github px-6 py-3 rounded-lg font-medium transition-all duration-300 flex items-center space-x-2"
