@@ -2,7 +2,7 @@ import FlowArt, { FlowSection } from "@/components/ui/story-scroll";
 import HeroSection from "./HeroSection";
 import ProblemSection from "./ProblemSection";
 import ApproachSection from "./ApproachSection";
-import WorkPreviewSection from "./WorkPreviewSection";
+import ArchitectureSection from "./ArchitectureSection";
 import CredibilitySection from "./CredibilitySection";
 import CtaSection from "./CtaSection";
 import AboutContactSection from "./AboutContactSection";
@@ -37,10 +37,10 @@ export default function HomePage() {
 
       {/* 04 — Near black */}
       <FlowSection
-        aria-label="Selected Work"
+        aria-label="Architecture Notes"
         style={{ backgroundColor: "#080808", color: "#EDEDEF" }}
       >
-        <WorkPreviewSection />
+        <ArchitectureSection />
       </FlowSection>
 
       {/* 05 — Dark forest: proof, growth */}

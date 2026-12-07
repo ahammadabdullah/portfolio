@@ -1,6 +1,6 @@
 "use client";
 
-import { bio } from "@/components/about/AboutData";
+import { bio, experienceData } from "@/components/about/AboutData";
 import { GitFork, Mail, MessageCircle, ExternalLink } from "lucide-react";
 
 const socials = [
@@ -33,6 +33,34 @@ export default function AboutContactSection() {
       </p>
 
       <hr className="border-t border-white/10" />
+
+      <ol className="flex flex-col">
+        {experienceData.map((job) => (
+          <li key={`${job.company}-${job.duration}`}
+            className="grid gap-2 border-b border-white/10 pb-5 mb-5 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-[3vw]">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-[--color-text-muted]">{job.duration}</p>
+              <p className="mt-1 text-sm font-bold uppercase tracking-wider text-[--color-text-primary]">{job.title}</p>
+              <p className="text-sm text-accent">{job.company}</p>
+            </div>
+            <div className="flex flex-col gap-3">
+              <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed text-[--color-text-secondary] opacity-75">
+                {job.description}
+              </p>
+              {job.outcomes && (
+                <ul className="list-disc pl-5 text-sm leading-relaxed text-[--color-text-secondary] opacity-75">
+                  {job.outcomes.map((o) => <li key={o}>{o}</li>)}
+                </ul>
+              )}
+              <div className="flex flex-wrap gap-1.5">
+                {job.technologies.map((tech) => (
+                  <span key={tech} className="tag text-[10px]">{tech}</span>
+                ))}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
 
       <div className="flex flex-col gap-6">
         <div className="flex flex-wrap gap-3">

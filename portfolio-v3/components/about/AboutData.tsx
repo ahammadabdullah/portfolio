@@ -3,7 +3,7 @@ export interface Experience {
   company: string;
   duration: string;
   description: string;
-  outcomes: string[];
+  outcomes?: string[];
   technologies: string[];
 }
 
@@ -18,9 +18,17 @@ export const bio =
 
 export const experienceData: Experience[] = [
   {
-    title: "Jr Full Stack Developer",
+    title: "Executive | Full Stack Developer",
     company: "Rangs Group",
-    duration: "Jan 2024 — Present",
+    duration: "Mar 2026 — Present",
+    description:
+      "Develop and maintain multiple web applications across the full stack, delivering solutions that meet business requirements.",
+    technologies: ["React", "Next.js", "Node.js", "PostgreSQL", "Gemini", "GSAP", "PHP"],
+  },
+  {
+    title: "Jr Full Stack Developer",
+    company: "Level 7 Marketing Solutions",
+    duration: "Jan 2024 — Mar 2026",
     description:
       "Build and maintain client-facing web applications across the full stack. Collaborate directly with clients to scope features and deliver production-ready code.",
     outcomes: [
@@ -57,5 +65,5 @@ export const skillsData = {
   frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Zustand", "Redux"],
   backend: ["Node.js", "Express.js", "PostgreSQL", "MongoDB", "Supabase", "Prisma", "REST APIs"],
   tools: ["Git", "Docker", "Vercel", "Figma", "Postman"],
-  ai: ["Claude", "GitHub Copilot", "Codex / GPT-4o"],
+  ai: ["Claude", "GitHub Copilot", "Codex (GPT-4o)"],
 };
