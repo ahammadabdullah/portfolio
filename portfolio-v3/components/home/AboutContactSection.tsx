@@ -1,6 +1,6 @@
 "use client";
 
-import { bio, experienceData } from "@/components/about/AboutData";
+import { bio, competitiveProgramming, experienceData } from "@/components/about/AboutData";
 import SiteStats from "./SiteStats";
 import { GitFork, Mail, MessageCircle, ExternalLink } from "lucide-react";
 
@@ -62,6 +62,23 @@ export default function AboutContactSection() {
           </li>
         ))}
       </ol>
+
+      <div className="grid gap-2 border-b border-white/10 pb-5 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-[3vw]">
+        <p className="text-sm font-bold uppercase tracking-wider text-(--color-text-primary)">Competitive programming</p>
+        <div className="flex flex-col gap-3">
+          <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed text-(--color-text-secondary) opacity-75">
+            {competitiveProgramming.description}
+          </p>
+          <div className="flex flex-wrap gap-x-5 gap-y-1">
+            {competitiveProgramming.profiles.map((p) => (
+              <a key={p.label} href={p.href} target="_blank" rel="noopener noreferrer"
+                className="py-2 text-sm text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">
+                {p.label} ↗
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
 
       <div className="flex flex-col gap-6">
         <div className="flex flex-wrap gap-3">

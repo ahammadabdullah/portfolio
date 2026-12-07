@@ -16,6 +16,16 @@ export interface AITool {
 export const bio =
   "Full Stack Developer based in Dhaka, Bangladesh. Currently at Rangs Group, building web applications across the stack with Next.js, TypeScript, and Node.js — and running the infrastructure they live on across AWS and DigitalOcean. I use AI tools daily — and I review everything they produce before it ships.";
 
+// Profiles carried over from v2. No ratings or results listed until they're confirmed.
+export const competitiveProgramming = {
+  description:
+    "Algorithms and data structures under contest time limits — the habit behind checking how a query or loop grows with the data before trusting it.",
+  profiles: [
+    { label: "CodeChef", href: "https://www.codechef.com/users/class_vigor_18" },
+    { label: "HackerRank", href: "https://www.hackerrank.com/profile/ahammadabdullah1" },
+  ],
+};
+
 export const experienceData: Experience[] = [
   {
     title: "Executive | Full Stack Developer",
