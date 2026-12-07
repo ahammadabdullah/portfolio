@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { m } from "@/providers/MotionProvider";
 
 const badCode = [
@@ -15,7 +16,7 @@ const badCode = [
   { line: ``, badge: null },
   { line: `function UserList() {`, badge: null },
   { line: `  const [users, setUsers] = useState([])`, badge: "No TypeScript" },
-  { line: `  users.forEach(async (u) => {`, badge: "N+1 query" },
+  { line: `  users.forEach(async (u) => {`, badge: "Unawaited forEach" },
   { line: `    await getUser(u.id)`, badge: null },
   { line: `  })`, badge: null },
   { line: `}`, badge: null },
@@ -33,7 +34,7 @@ const cleanCode = [
   { line: `  },`, badge: null },
   { line: ``, badge: null },
   { line: `  async getMany(ids: string[]): Promise<User[]> {`, badge: null },
-  { line: `    return Promise.all(ids.map(this.getById))`, badge: "Batched" },
+  { line: `    return Promise.all(ids.map(this.getById))`, badge: "Awaited in parallel" },
   { line: `  },`, badge: null },
   { line: `}`, badge: null },
 ];
@@ -55,7 +56,7 @@ function CodePanel({ lines, variant }: { lines: typeof badCode; variant: "bad" |
       )}
       <div className={`flex items-center justify-between px-4 py-3 border-b ${isBad ? "border-[rgba(239,68,68,0.15)]" : "border-[--color-border-accent]"}`}>
         <span className={`text-xs uppercase tracking-widest font-semibold ${isBad ? "text-[--color-slop-red]" : "text-accent"}`}>
-          {isBad ? "What shipped" : "What it should look like"}
+          {isBad ? "AI draft — shipped as-is" : "After review"}
         </span>
         <div className="flex gap-1.5">
           {[0, 1, 2].map((i) => (
@@ -86,6 +87,77 @@ function CodePanel({ lines, variant }: { lines: typeof badCode; variant: "bad" |
   );
 }
 
+const reviewNotes = [
+  { issue: "Secret key committed in source", fix: "Secret injected from env" },
+  { issue: "Hardcoded API URL", fix: "URL read from env" },
+  { issue: "Failures silently ignored", fix: "Non-OK responses throw a typed error" },
+  { issue: "Untyped, unvalidated response", fix: "Typed and schema-validated" },
+  { issue: "Async forEach never awaited", fix: "Requests awaited in parallel" },
+];
+
+function ReviewDiff() {
+  const [reviewed, setReviewed] = useState(false);
+  const modes = [
+    { value: false, label: "AI draft" },
+    { value: true, label: "After review" },
+  ];
+
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-wrap items-center gap-4">
+        <div role="group" aria-label="Code version" className="inline-flex rounded-full border border-white/15 p-1">
+          {modes.map((mode) => (
+            <button
+              key={mode.label}
+              type="button"
+              aria-pressed={reviewed === mode.value}
+              onClick={() => setReviewed(mode.value)}
+              className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${
+                reviewed === mode.value
+                  ? mode.value ? "bg-accent text-white" : "bg-slop-red text-white"
+                  : "text-[--color-text-secondary] hover:text-[--color-text-primary]"
+              }`}
+            >
+              {mode.label}
+            </button>
+          ))}
+        </div>
+        <p className="text-xs text-[--color-text-muted]">
+          {reviewed ? "Same feature. Five problems caught before shipping." : "Toggle to see what a review catches."}
+        </p>
+      </div>
+
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <CodePanel key={String(reviewed)} lines={reviewed ? cleanCode : badCode} variant={reviewed ? "clean" : "bad"} />
+
+        <ul aria-live="polite" className="flex flex-col gap-3">
+          {reviewNotes.map((note, i) => (
+            <m.li
+              key={`${note.issue}-${reviewed}`}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25, delay: i * 0.06 }}
+              className={`flex gap-3 rounded-xl border px-4 py-3 text-sm leading-snug ${
+                reviewed
+                  ? "border-border-accent text-[--color-text-primary]"
+                  : "border-[rgba(239,68,68,0.20)] text-[--color-text-secondary]"
+              }`}
+            >
+              <span aria-hidden className={reviewed ? "text-clean-green" : "text-slop-red"}>
+                {reviewed ? "✓" : "✕"}
+              </span>
+              <span>
+                <span className="sr-only">{reviewed ? "Fixed: " : "Problem: "}</span>
+                {reviewed ? note.fix : note.issue}
+              </span>
+            </m.li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 export default function ProblemSection() {
   return (
     <>
@@ -111,10 +183,7 @@ export default function ProblemSection() {
 
       <hr className="border-t border-white/10" />
 
-      <div className="grid md:grid-cols-2 gap-5">
-        <CodePanel lines={badCode} variant="bad" />
-        <CodePanel lines={cleanCode} variant="clean" />
-      </div>
+      <ReviewDiff />
     </>
   );
 }
