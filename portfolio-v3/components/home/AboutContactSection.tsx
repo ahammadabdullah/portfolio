@@ -86,7 +86,17 @@ export default function AboutContactSection() {
 
       <hr className="border-t border-white/10" />
 
-      <SiteStats />
+      <div className="flex flex-col gap-2">
+        <SiteStats />
+        <a
+          href="https://github.com/ahammadabdullah/portfolio/blob/main/portfolio-v3/doc/decisions.md"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-fit font-mono text-[11px] text-(--color-text-secondary) underline decoration-white/20 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+        >
+          How this site is built — CI, JS budget, decision log ↗
+        </a>
+      </div>
     </>
   );
 }

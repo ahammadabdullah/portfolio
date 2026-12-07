@@ -1,0 +1,31 @@
+name: portfolio-v3
+
+on:
+  push:
+    branches: [main]
+    paths: ["portfolio-v3/**", ".github/workflows/portfolio-v3.yml"]
+  pull_request:
+    paths: ["portfolio-v3/**", ".github/workflows/portfolio-v3.yml"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: portfolio-v3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: portfolio-v3/package-lock.json
+      - run: npm ci
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Lint
+        run: npm run lint
+      - name: Build
+        run: npm run build
+      - name: JS budget
+        run: npm run check:bundle
