@@ -26,14 +26,16 @@ function CountUp({ to, suffix = "", inView, delay = 0 }: { to: number; suffix?: 
 }
 
 const stats = [
-  { value: 10, suffix: "+", label: "Projects built" },
-  { value: 2, suffix: ".5 yrs", label: "Full-stack experience" },
-  { value: 2, suffix: "", label: "Live SaaS products" },
+  { value: 4, suffix: "", label: "Systems in production" },
+  { value: 2, suffix: ".5+", label: "Years of full-stack experience" },
+  { value: 200, suffix: "", label: "Concurrent users load-tested at p95 57 ms" },
+  { value: 13, suffix: "×", label: "Faster login after load testing — 1.7 s to 127 ms" },
 ];
 
 const guarantees = [
   { heading: "TypeScript first", body: "No implicit any. Types as documentation." },
   { heading: "Documented decisions", body: "Architecture rationale written down, not tribal knowledge." },
+  { heading: "Built and operated", body: "I set up, deploy and maintain what I ship — not just hand it over." },
   { heading: "Weekly updates", body: "Async progress reports — you always know where things stand." },
   { heading: "Handoff-ready code", body: "Any developer can pick it up on day one." },
 ];
@@ -61,14 +63,14 @@ export default function CredibilitySection() {
       <div ref={ref} className="flex flex-wrap gap-[3vw]">
         {stats.map((stat, i) => (
           <div key={stat.label} className="min-w-[140px] flex-1">
-            <p className="text-[clamp(2rem,5vw,4rem)] font-black text-(--color-text-primary) tracking-[-0.03em] leading-none mb-1">
+            <p className="text-[clamp(2rem,5vw,4rem)] font-black text-(--color-text-primary) tracking-[-0.03em] leading-none mb-1 whitespace-nowrap">
               <CountUp to={stat.value} suffix={stat.suffix} inView={inView} delay={i * 0.1} />
             </p>
             <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] text-(--color-text-muted)">{stat.label}</p>
           </div>
         ))}
         <div className="min-w-[140px] flex-1">
-          <p className="text-[clamp(2rem,5vw,4rem)] font-black text-(--color-text-primary) tracking-[-0.03em] leading-none mb-1">Daily</p>
+          <p className="text-[clamp(2rem,5vw,4rem)] font-black text-(--color-text-primary) tracking-[-0.03em] leading-none mb-1 whitespace-nowrap">Daily</p>
           <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] text-(--color-text-muted)">AI reviewer — not just user</p>
         </div>
       </div>

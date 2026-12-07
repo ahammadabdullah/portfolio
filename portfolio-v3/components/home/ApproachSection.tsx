@@ -38,7 +38,7 @@ export default function ApproachSection() {
       <hr className="border-t border-white/10" />
 
       <p className="max-w-[50ch] text-[clamp(1rem,2vw,1.5rem)] font-normal leading-relaxed text-(--color-text-secondary)">
-        The judgment layer AI can&apos;t provide. Applied across 10+ projects — insurance platforms, SaaS tools, Electron apps, AI boilerplates.
+        The judgment layer AI can&apos;t provide. Applied to four systems running in production today — retail operations, a distribution ERP, dealer management and an EV commerce site.
       </p>
 
       <hr className="border-t border-white/10" />
