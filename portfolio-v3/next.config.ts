@@ -21,6 +21,14 @@ const csp = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  // v2's routes, so old links and search results land on the matching section.
+  async redirects() {
+    return [
+      { source: "/about", destination: "/#about", permanent: true },
+      { source: "/contact", destination: "/#about", permanent: true },
+      { source: "/projects", destination: "/#work", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

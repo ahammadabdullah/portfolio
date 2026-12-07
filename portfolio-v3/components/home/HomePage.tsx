@@ -38,6 +38,7 @@ export default function HomePage() {
 
       {/* 04 — Near black */}
       <FlowSection
+        id="work"
         aria-label="Architecture Notes"
         style={{ backgroundColor: "#080808", color: "#EDEDEF" }}
       >

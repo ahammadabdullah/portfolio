@@ -15,7 +15,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 Portfolio V3 — a Next.js 16 app positioned for CEOs and technical decision-makers who have experienced "AI slop" from developers blindly using Claude/Codex/Copilot. The v3 differentiates Ahammad Abdullah as a developer who uses AI tools with judgment, architecture, and craft.
 
-Dev port: `3002` | Production: `https://ahammadabdullah.dev`
+Dev port: `3002` | Production: `https://ahammadabdullah.dev` (`hire.` subdomain 308-redirects here)
 
 ## Commands
 

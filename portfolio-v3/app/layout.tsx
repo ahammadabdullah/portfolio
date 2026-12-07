@@ -22,7 +22,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700", "800"],
 });
 
-const BASE_URL = "https://hire.ahammadabdullah.dev";
+const BASE_URL = "https://ahammadabdullah.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -73,20 +73,13 @@ export const metadata: Metadata = {
     description:
       "Full Stack Developer who builds with AI tools the right way. Clean architecture, maintainable code, systems that scale.",
     siteName: "Ahammad Abdullah",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Ahammad Abdullah — Full Stack Developer",
-      },
-    ],
+    // og:image comes from app/opengraph-image.tsx (file convention).
   },
   twitter: {
     card: "summary_large_image",
     title: "Ahammad Abdullah — Full Stack Developer",
     description: "Full Stack Developer who builds with AI tools the right way.",
-    images: ["/og-image.png"],
+    images: ["/opengraph-image"],
   },
   alternates: { canonical: BASE_URL },
 };
@@ -97,7 +90,7 @@ const personSchema = {
   name: "Ahammad Abdullah",
   jobTitle: "Full Stack Developer",
   url: BASE_URL,
-  image: `${BASE_URL}/og-image.png`,
+  image: `${BASE_URL}/opengraph-image`,
   email: "hi@ahammadabdullah.dev",
   address: {
     "@type": "PostalAddress",

@@ -48,6 +48,8 @@ export default function OGImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <div
             style={{
+              display: "flex",
+              flexDirection: "column",
               fontSize: "88px",
               fontWeight: 900,
               lineHeight: 0.9,
@@ -56,9 +58,8 @@ export default function OGImage() {
               letterSpacing: "-0.04em",
             }}
           >
-            Ahammad
-            <br />
-            Abdullah.
+            <span>Ahammad</span>
+            <span>Abdullah.</span>
           </div>
           <div
             style={{
@@ -88,7 +89,7 @@ export default function OGImage() {
               letterSpacing: "0.05em",
             }}
           >
-            hire.ahammadabdullah.dev
+            ahammadabdullah.dev
           </div>
           <div
             style={{
