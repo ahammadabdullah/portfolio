@@ -46,7 +46,7 @@ export default function CredibilitySection() {
   return (
     <>
       <p className="text-xs font-bold uppercase tracking-[0.2em] text-(--color-text-muted)">
-        04 — By the Numbers
+        05 — By the Numbers
       </p>
 
       <hr className="border-t border-white/10" />

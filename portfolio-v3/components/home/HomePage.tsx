@@ -3,6 +3,7 @@ import HeroSection from "./HeroSection";
 import ProblemSection from "./ProblemSection";
 import ApproachSection from "./ApproachSection";
 import ArchitectureSection from "./ArchitectureSection";
+import DebugLogSection from "./DebugLogSection";
 import CredibilitySection from "./CredibilitySection";
 import CtaSection from "./CtaSection";
 import AboutContactSection from "./AboutContactSection";
@@ -41,6 +42,14 @@ export default function HomePage() {
         style={{ backgroundColor: "#080808", color: "#EDEDEF" }}
       >
         <ArchitectureSection />
+      </FlowSection>
+
+      {/* Steel: debugging, measurement */}
+      <FlowSection
+        aria-label="Debugging Log"
+        style={{ backgroundColor: "#0b0f14", color: "#EDEDEF" }}
+      >
+        <DebugLogSection />
       </FlowSection>
 
       {/* 05 — Dark forest: proof, growth */}

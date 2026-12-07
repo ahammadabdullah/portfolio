@@ -6,7 +6,7 @@ export default function CtaSection() {
   return (
     <>
       <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/50">
-        05 — Let&apos;s Work
+        06 — Let&apos;s Work
       </p>
 
       <hr className="border-t border-white/20" />
