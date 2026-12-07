@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { m, useReducedMotion, useScroll, useTransform } from "@/providers/MotionProvider";
+
+// Stacked-card scroll: each section sticks once its bottom reaches the viewport bottom
+// (CSS sticky), and the next one rotates in over it (scroll-linked, Framer Motion).
+// Replaces a GSAP + ScrollTrigger version — same look, ~54 KB gzipped less JS.
 
 function cx(...parts: Array<string | undefined | false | null>): string {
   return parts.filter(Boolean).join(" ");
@@ -15,6 +17,8 @@ export interface FlowSectionProps {
   children: React.ReactNode;
   "aria-label"?: string;
   id?: string;
+  /** set by FlowArt */
+  index?: number;
 }
 
 export const FlowSection: React.FC<FlowSectionProps> = ({
@@ -23,25 +27,52 @@ export const FlowSection: React.FC<FlowSectionProps> = ({
   children,
   "aria-label": ariaLabel,
   id,
-}) => (
-  <section
-    id={id}
-    data-flow-section
-    aria-label={ariaLabel}
-    className={cx("relative w-full overflow-hidden", className)}
-  >
-    <div
-      data-flow-inner
-      className={cx(
-        "flow-art-container relative flex w-full flex-col justify-between gap-6 px-[4vw] pt-[clamp(2rem,8vw,4vw)] pb-[4vw]",
-        "will-change-transform"
-      )}
-      style={{ transformOrigin: "bottom left", ...style }}
+  index = 0,
+}) => {
+  const ref = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const [top, setTop] = useState<number | undefined>(undefined);
+  const [maxRotation, setMaxRotation] = useState(30);
+
+  // Stick when the section's bottom meets the viewport bottom: top = min(0, viewport - height).
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reduced) return;
+    const update = () => {
+      setTop(Math.min(0, window.innerHeight - el.offsetHeight));
+      setMaxRotation(window.innerWidth < 768 ? 15 : 30);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    window.addEventListener("resize", update);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, [reduced]);
+
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.25"] });
+  const rotate = useTransform(scrollYProgress, [0, 1], [maxRotation, 0]);
+  const animated = index > 0 && !reduced;
+
+  return (
+    <section
+      ref={ref}
+      id={id}
+      aria-label={ariaLabel}
+      className={cx("relative w-full overflow-hidden", !reduced && "sticky", className)}
+      style={top === undefined ? undefined : { top }}
     >
-      {children}
-    </div>
-  </section>
-);
+      <m.div
+        className="flow-art-container relative flex w-full flex-col justify-between gap-6 px-[4vw] pt-[clamp(2rem,8vw,4vw)] pb-[4vw]"
+        style={{ transformOrigin: "bottom left", ...style, ...(animated ? { rotate } : {}) }}
+      >
+        {children}
+      </m.div>
+    </section>
+  );
+};
 
 export interface FlowArtProps {
   children: React.ReactNode;
@@ -49,96 +80,13 @@ export interface FlowArtProps {
   "aria-label"?: string;
 }
 
-const childCount = (children: React.ReactNode) =>
-  React.Children.count(children);
-
-const FlowArt: React.FC<FlowArtProps> = ({
-  children,
-  className,
-  "aria-label": ariaLabel = "Story scroll",
-}) => {
-  const containerRef = useRef<HTMLElement>(null);
-  const [reducedMotion, setReducedMotion] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReducedMotion(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  useGSAP(
-    () => {
-      if (typeof window === "undefined") return;
-      gsap.registerPlugin(ScrollTrigger);
-
-      if (!containerRef.current || reducedMotion) return;
-
-      const sections = Array.from(
-        containerRef.current.querySelectorAll<HTMLElement>("[data-flow-section]")
-      );
-      if (sections.length === 0) return;
-
-      const triggers: ScrollTrigger[] = [];
-
-      sections.forEach((section, i) => {
-        gsap.set(section, { zIndex: i + 1 });
-
-        const inner = section.querySelector<HTMLElement>(".flow-art-container");
-        if (!inner) return;
-
-        if (i > 0) {
-          const rotationAmount = window.innerWidth < 768 ? 15 : 30;
-          gsap.set(inner, {
-            rotation: rotationAmount,
-            transformOrigin: "bottom left",
-          });
-          const tween = gsap.to(inner, {
-            rotation: 0,
-            ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              start: "top bottom",
-              end: "top 25%",
-              scrub: true,
-            },
-          });
-          if (tween.scrollTrigger) triggers.push(tween.scrollTrigger);
-        }
-
-        if (i < sections.length - 1) {
-          triggers.push(
-            ScrollTrigger.create({
-              trigger: section,
-              start: "bottom bottom",
-              end: "bottom top",
-              pin: true,
-              pinSpacing: false,
-            })
-          );
-        }
-      });
-
-      ScrollTrigger.refresh();
-
-      return () => {
-        triggers.forEach((t) => t.kill());
-      };
-    },
-    { scope: containerRef, dependencies: [childCount(children), reducedMotion] }
-  );
-
-  return (
-    <main
-      ref={containerRef}
-      aria-label={ariaLabel}
-      className={cx("w-full overflow-x-hidden", className)}
-    >
-      {children}
-    </main>
-  );
-};
+const FlowArt: React.FC<FlowArtProps> = ({ children, className, "aria-label": ariaLabel = "Story scroll" }) => (
+  // overflow-x-clip, not hidden: hidden would make <main> a scroll container and break sticky
+  <main aria-label={ariaLabel} className={cx("w-full overflow-x-clip", className)}>
+    {React.Children.map(children, (child, i) =>
+      React.isValidElement<FlowSectionProps>(child) ? React.cloneElement(child, { index: i }) : child
+    )}
+  </main>
+);
 
 export default FlowArt;

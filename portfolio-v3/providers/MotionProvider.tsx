@@ -19,4 +19,6 @@ export {
   useMotionValue,
   useSpring,
   useTransform,
+  useScroll,
+  useReducedMotion,
 } from "framer-motion";
