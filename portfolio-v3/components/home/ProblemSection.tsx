@@ -73,10 +73,10 @@ function CodePanel({ lines, variant }: { lines: typeof badCode; variant: "bad" |
             transition={{ duration: 0.3, delay: 0.1 + i * 0.03 }}
             className="flex items-center gap-3 leading-relaxed min-h-[1.6em]"
           >
-            <span className="shrink-0 w-6 text-right text-(--color-text-muted) text-[10px] select-none">{i + 1}</span>
+            <span className="shrink-0 w-6 text-right text-(--color-text-muted) text-[11px] select-none">{i + 1}</span>
             <span className={`whitespace-pre ${isBad ? "text-(--color-text-secondary)" : "text-(--color-text-primary)"}`}>{item.line}</span>
             {item.badge && (
-              <span className={`ml-auto shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full ${isBad ? "bg-(--color-slop-red)/15 text-(--color-slop-red)" : "bg-accent/15 text-accent"}`}>
+              <span className={`ml-auto shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full ${isBad ? "bg-(--color-slop-red)/15 text-(--color-slop-red)" : "bg-accent/15 text-accent"}`}>
                 {item.badge}
               </span>
             )}
@@ -112,7 +112,7 @@ function ReviewDiff() {
               type="button"
               aria-pressed={reviewed === mode.value}
               onClick={() => setReviewed(mode.value)}
-              className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${
+              className={`min-h-11 rounded-full px-4 py-2 text-xs lg:min-h-0 font-semibold uppercase tracking-wider transition-colors ${
                 reviewed === mode.value
                   ? mode.value ? "bg-accent text-white" : "bg-slop-red text-white"
                   : "text-(--color-text-secondary) hover:text-(--color-text-primary)"

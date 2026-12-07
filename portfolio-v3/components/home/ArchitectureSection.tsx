@@ -4,10 +4,7 @@ import { m } from "@/providers/MotionProvider";
 import { architectureNotes, type FlowNode } from "@/components/work/ArchitectureData";
 
 const step = 0.25;
-const nodeVariants = {
-  hidden: { opacity: 0, y: 6 },
-  show: (i: number) => ({ opacity: 1, y: 0, transition: { duration: 0.35, delay: i * step } }),
-};
+// Only the rail animates; the steps are always rendered, so a missed in-view event never hides content.
 // Uniform scale from the top-left draws the segment left→right on desktop and top→bottom on mobile.
 const segmentVariants = {
   hidden: { scale: 0 },
@@ -27,7 +24,7 @@ function FlowDiagram({ flow }: { flow: FlowNode[] }) {
         viewport={{ once: true, amount: 0.3 }}
       >
         {flow.map((node, i) => (
-          <m.li key={node.label} className="relative lg:pr-6" variants={nodeVariants} custom={i}>
+          <li key={node.label} className="relative lg:pr-6">
             <span className="absolute -left-7 top-[3px] size-[11px] rounded-full bg-accent shadow-[0_0_0_4px_rgba(124,58,237,0.18)] lg:left-0 lg:-top-7" />
             {i < flow.length - 1 && (
               <m.span
@@ -49,7 +46,7 @@ function FlowDiagram({ flow }: { flow: FlowNode[] }) {
             <p className="mt-1 text-[clamp(1rem,1.4vw,1.15rem)] font-bold leading-snug text-(--color-text-primary)">
               {node.label}
             </p>
-          </m.li>
+          </li>
         ))}
       </m.ol>
       <figcaption className="sr-only">

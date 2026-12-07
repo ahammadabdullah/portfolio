@@ -62,14 +62,14 @@ export default function CredibilitySection() {
 
       <div ref={ref} className="flex flex-wrap gap-[3vw]">
         {stats.map((stat, i) => (
-          <div key={stat.label} className="min-w-[140px] flex-1">
+          <div key={stat.label} className="min-w-[120px] flex-1">
             <p className="text-[clamp(2rem,5vw,4rem)] font-black text-(--color-text-primary) tracking-[-0.03em] leading-none mb-1 whitespace-nowrap">
               <CountUp to={stat.value} suffix={stat.suffix} inView={inView} delay={i * 0.1} />
             </p>
             <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] text-(--color-text-muted)">{stat.label}</p>
           </div>
         ))}
-        <div className="min-w-[140px] flex-1">
+        <div className="min-w-[120px] flex-1">
           <p className="text-[clamp(2rem,5vw,4rem)] font-black text-(--color-text-primary) tracking-[-0.03em] leading-none mb-1 whitespace-nowrap">Daily</p>
           <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] text-(--color-text-muted)">AI reviewer — not just user</p>
         </div>
