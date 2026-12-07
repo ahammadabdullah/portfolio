@@ -1,57 +1,57 @@
 "use client";
 
-import { Fragment } from "react";
 import { m } from "@/providers/MotionProvider";
 import { architectureNotes, type FlowNode } from "@/components/work/ArchitectureData";
 
-const step = 0.3;
+const step = 0.25;
 const nodeVariants = {
-  hidden: { opacity: 0, y: 8 },
+  hidden: { opacity: 0, y: 6 },
   show: (i: number) => ({ opacity: 1, y: 0, transition: { duration: 0.35, delay: i * step } }),
 };
-// Uniform scale from the top-left corner draws a horizontal line left→right and a vertical one top→bottom.
-const lineVariants = {
+// Uniform scale from the top-left draws the segment left→right on desktop and top→bottom on mobile.
+const segmentVariants = {
   hidden: { scale: 0 },
-  show: (i: number) => ({ scale: 1, transition: { duration: 0.35, delay: i * step - step / 2, ease: "easeOut" as const } }),
+  show: (i: number) => ({ scale: 1, transition: { duration: 0.3, delay: i * step + 0.15, ease: "easeOut" as const } }),
 };
 
+// A transit-line diagram: dots on a rail, step number + how it connects, then the step.
+// Vertical below lg, one column per step from lg.
 function FlowDiagram({ flow }: { flow: FlowNode[] }) {
   return (
     <figure>
-      {/* Visual diagram: vertical on small screens, horizontal from lg */}
-      <m.div
+      <m.ol
         aria-hidden
-        className="flex flex-col lg:flex-row lg:items-stretch"
+        className="grid gap-6 pl-7 lg:grid-flow-col lg:auto-cols-fr lg:gap-0 lg:pl-0 lg:pt-7"
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.3 }}
       >
         {flow.map((node, i) => (
-          <Fragment key={node.label}>
-            {i > 0 && (
-              <div className="flex items-center gap-3 py-1 pl-5 lg:min-w-[5.5rem] lg:flex-1 lg:flex-col lg:justify-center lg:gap-1.5 lg:px-2 lg:py-0 lg:pl-2">
-                <m.span
-                  className="block h-7 w-px origin-top-left bg-accent lg:h-px lg:w-full"
-                  variants={lineVariants}
-                  custom={i}
-                />
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-(--color-text-muted) lg:text-center">
-                  <span className="text-sm text-accent lg:hidden">{node.both ? "↕" : "↓"} </span>
-                  <span className="hidden text-sm text-accent lg:inline">{node.both ? "↔" : "→"} </span>
-                  {node.edge}
-                </span>
-              </div>
+          <m.li key={node.label} className="relative lg:pr-6" variants={nodeVariants} custom={i}>
+            <span className="absolute -left-7 top-[3px] size-[11px] rounded-full bg-accent shadow-[0_0_0_4px_rgba(124,58,237,0.18)] lg:left-0 lg:-top-7" />
+            {i < flow.length - 1 && (
+              <m.span
+                className="absolute -left-[23px] top-[18px] -bottom-[23px] w-px origin-top-left bg-accent/60 lg:left-[17px] lg:right-[6px] lg:-top-[23px] lg:bottom-auto lg:h-px lg:w-auto"
+                variants={segmentVariants}
+                custom={i}
+              />
             )}
-            <m.div
-              className="rounded-xl border border-border-accent bg-accent-dim px-4 py-3 text-sm font-semibold text-(--color-text-primary) lg:flex lg:flex-[2] lg:items-center lg:justify-center lg:text-center"
-              variants={nodeVariants}
-              custom={i}
-            >
+            <p className="font-mono text-[11px] uppercase tracking-widest text-(--color-text-muted)">
+              {String(i + 1).padStart(2, "0")}
+              {node.edge && (
+                <>
+                  {" · "}
+                  {node.both && <span className="text-accent">↔ </span>}
+                  {node.edge}
+                </>
+              )}
+            </p>
+            <p className="mt-1 text-[clamp(1rem,1.4vw,1.15rem)] font-bold leading-snug text-(--color-text-primary)">
               {node.label}
-            </m.div>
-          </Fragment>
+            </p>
+          </m.li>
         ))}
-      </m.div>
+      </m.ol>
       <figcaption className="sr-only">
         Architecture flow: {flow.map((n) => n.label).join(", then ")}.
       </figcaption>
