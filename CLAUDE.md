@@ -2,7 +2,7 @@
  
 # Next.js: ALWAYS read docs before coding
  
-Before any Next.js work, find and read the relevant doc in `node_modules/next/dist/docs/`. Your training data is outdated — the docs are the source of truth.
+Before any Next.js work, find and read the relevant doc in `<app>/node_modules/next/dist/docs/`. Your training data is outdated — the docs are the source of truth. v2 and v3 run different Next.js majors (15 vs 16), so read the docs of the app you are editing.
  
 <!-- END:nextjs-agent-rules -->
 
@@ -12,50 +12,55 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Layout
 
-All active code lives in `portfolio-v2/`. The repo root contains only docs and the git history.
+Two independent Next.js apps, each with its own `package.json` and `node_modules`. The repo root contains only docs and the git history.
 
-```
-portfolio-v2/
-  app/          # Next.js App Router pages (home, about, projects, contact)
-  components/   # UI — organized by page (home/, about/, projects/, contact/)
-  providers/    # MotionProvider wraps the app; exports `m` and animation hooks
-  assets/       # Project screenshot images (imported statically, not in public/)
-  public/       # Static assets: resume PDF, OG image, favicon, robots.txt
-```
+| | `portfolio-v2/` | `portfolio-v3/` (current) |
+|---|---|---|
+| Next / React | 15.3 / 19.1 | 16.2 / 19.2 |
+| Tailwind | v3, `tailwind.config.ts` | v4, tokens in `app/globals.css` `@theme {}`, no config file |
+| Routes | `/`, `/about`, `/projects`, `/contact` | single page `/`, sections linked by `#anchor` |
+| Animation | Framer Motion + `react-intersection-observer` | Framer Motion + GSAP (`@gsap/react`) |
+| Icons | `react-icons` | `lucide-react` |
+| Contact | EmailJS form (env vars) | `mailto:` + WhatsApp links, no env vars |
+| Dev port | 3001 | 3002 (`PORT=3002 npm run dev`) |
+
+Commit scope convention: `feat(v3): ...`, `fix(v2): ...`.
 
 ## Commands
 
-All commands run from `portfolio-v2/`:
+Run inside the app folder (`portfolio-v2/` or `portfolio-v3/`):
 
 ```bash
-npm run dev    # Dev server on :3001
+npm run dev    # v2 → :3001; v3 → use PORT=3002 npm run dev
 npm run build  # Production build
-npm run lint   # ESLint via next lint
+npm run lint   # ESLint
 ```
 
-No test suite configured.
+No test suite configured in either app.
 
-## Architecture
+## Shared conventions (both apps)
 
-**Pages → Components split:** Each route (`app/about/page.tsx`, etc.) only exports metadata and renders a single page component from `components/<section>/`. All logic lives in the component tree, not in `app/`.
+**Framer Motion pattern:** Never import from `framer-motion` directly. Use `@/providers/MotionProvider`, which wraps the app in `LazyMotion` (`domAnimation`, `strict`) and re-exports `m` plus the animation hooks. Using `motion.*` instead of `m.*` throws under `strict`.
 
-**Framer Motion pattern:** Never import from `framer-motion` directly. Use `@/providers/MotionProvider` which re-exports `m` (lazy-loaded `domAnimation` bundle) and all animation hooks. This keeps SSR safe and bundle size small.
+**Data files:** Static content lives in co-located `*Data.tsx` files. To edit content, change only these files.
 
-**Data files:** Static content (projects list, skills, experience) lives in co-located `*Data.tsx` files (`ProjectData.tsx`, `AboutData.tsx`). To add/edit content, only these files need changing.
+**VersionSwitcher:** v2 only — fixed bottom-right button linking to v3 (`process.env.v2Domain` / `process.env.v3Domain` in `next.config.mjs`). Removed from v3.
 
-**Animations:** `react-intersection-observer` drives scroll-triggered animations. `inView` booleans are lifted to page-level components (e.g. `HomePage`) and passed as props to child sections.
+## portfolio-v3 (current)
 
-**Contact form:** Uses EmailJS (`@emailjs/browser`) — no backend. Env vars required: `EMAIL_JS_SERVICE_ID`, `EMAIL_JS_TEMPLATE_ID`, `EMAIL_JS_PUBLIC_KEY` (see `.env.example`). These are exposed to `next.config.mjs` as `emailJsServiceID`, `emailsTemplateID`, `emailjsPublicKey`.
+Positioning: aimed at CEOs/technical decision-makers burned by "AI slop" — pitches a developer who uses AI tools with judgment. Copy should stay business-facing, not dev-résumé-style.
 
-**VersionSwitcher:** Fixed bottom-right button that links between V1 (`:3000`) and V2 (`:3001`). URLs controlled by `process.env.v1Domain` / `process.env.v2Domain`.
+- `app/page.tsx` renders `components/home/HomePage.tsx`, which stacks sections inside `FlowSection` wrappers from `components/ui/story-scroll.tsx` (GSAP scroll storytelling): Hero → Problem → Approach → Architecture → Credibility → CTA → AboutContact.
+- Data: `components/work/ArchitectureData.tsx` (architecture write-ups for the top 3 projects → `ArchitectureSection`; project names, links and screenshots are intentionally NOT shown), `components/about/AboutData.tsx` (`bio`, `experienceData` → AboutContact timeline, `skillsData` → Credibility stack rows, `aiToolsData`). No resume PDF anywhere — intentionally not published.
+- SEO: JSON-LD + metadata in `app/layout.tsx`, generated OG image `app/opengraph-image.tsx`, `robots.ts`, `sitemap.ts`, `manifest.ts`.
+- Theme: near-black backgrounds (`--color-base` `#050506`), violet accent (`--color-accent` `#7C3AED`). Fonts: Inter, Plus Jakarta Sans, JetBrains Mono via `next/font`.
+- `portfolio-v3/AGENTS.md` has more detail but its folder tree predates the single-page collapse (`about/`, `work/` pages no longer exist). Trust the code.
 
-## Styling
+## portfolio-v2 (previous)
 
-GitHub dark theme color palette defined in `tailwind.config.ts`. Key tokens:
-- `bg-primary` → `#0d1117`, `bg-secondary` → `#161b22`, `bg-tertiary` → `#21262d`
-- `text-accent` → `#58a6ff`, `text-text` → `#f0f6fc`, `text-text-muted` → `#8b949e`
-- `terminal-green/yellow/red/blue` for syntax-highlight accents
-
-Font: JetBrains Mono (Google Fonts) applied globally — both `font-sans` and `font-mono` map to it.
-
-Utility class `glass` and `glow` are used in components but defined in `globals.css`.
+- **Pages → Components split:** Each route only exports metadata and renders one page component from `components/<section>/`.
+- **Animations:** `inView` booleans are lifted to page-level components (e.g. `HomePage`) and passed as props.
+- **Data:** `components/projects/ProjectData.tsx`, `components/about/AboutData.tsx` (skills, experience).
+- **Assets:** Project screenshots in `assets/` (static imports). No resume PDF — intentionally not published.
+- **Contact form:** EmailJS (`@emailjs/browser`). Env vars: `EMAIL_JS_SERVICE_ID`, `EMAIL_JS_TEMPLATE_ID`, `EMAIL_JS_PUBLIC_KEY` (see `.env.example`), exposed via `next.config.mjs` as `emailJsServiceID`, `emailsTemplateID`, `emailjsPublicKey`.
+- **Styling:** GitHub dark palette in `tailwind.config.ts` (`bg-primary` `#0d1117`, `text-accent` `#58a6ff`, `terminal-*` accents). JetBrains Mono for everything. `glass`/`glow` utilities in `globals.css`.
