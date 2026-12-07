@@ -38,6 +38,8 @@ export default function SiteStats() {
     <p ref={ref} className="font-mono text-[11px] leading-relaxed text-text-secondary">
       <span className="uppercase tracking-widest">This page, measured in your browser just now: </span>
       {items ? items.join(" · ") : "measuring…"}
+      {/* ponytail: dev bundles are unminified and compiled on demand, so numbers are inflated */}
+      {process.env.NODE_ENV === "development" && items && " · (dev build, not representative)"}
     </p>
   );
 }
