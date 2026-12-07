@@ -51,7 +51,7 @@ No test suite configured in either app.
 Positioning: aimed at CEOs/technical decision-makers burned by "AI slop" — pitches a developer who uses AI tools with judgment. Copy should stay business-facing, not dev-résumé-style.
 
 - `app/page.tsx` renders `components/home/HomePage.tsx`, which stacks sections inside `FlowSection` wrappers from `components/ui/story-scroll.tsx` (GSAP scroll storytelling): Hero → Problem → Approach → Architecture → Credibility → CTA → AboutContact.
-- Data: `components/work/ArchitectureData.tsx` (architecture write-ups for the top 3 projects → `ArchitectureSection`; project names, links and screenshots are intentionally NOT shown), `components/about/AboutData.tsx` (`bio`, `experienceData` → AboutContact timeline, `skillsData` → Credibility stack rows, `aiToolsData`). No resume PDF anywhere — intentionally not published.
+- Data: `components/work/ArchitectureData.tsx` (architecture write-ups for 4 current Rangs Group production systems — each with a `flow` diagram, decisions and a trade-off → `ArchitectureSection`; project names, links and screenshots are intentionally NOT shown), `components/about/AboutData.tsx` (`bio`, `experienceData` → AboutContact timeline, `skillsData` → Credibility stack rows, `aiToolsData`). No resume PDF anywhere — intentionally not published.
 - SEO: JSON-LD + metadata in `app/layout.tsx`, generated OG image `app/opengraph-image.tsx`, `robots.ts`, `sitemap.ts`, `manifest.ts`.
 - Theme: near-black backgrounds (`--color-base` `#050506`), violet accent (`--color-accent` `#7C3AED`). Fonts: Inter, Plus Jakarta Sans, JetBrains Mono via `next/font`.
 - `portfolio-v3/AGENTS.md` has more detail but its folder tree predates the single-page collapse (`about/`, `work/` pages no longer exist). Trust the code.
