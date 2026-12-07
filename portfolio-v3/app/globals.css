@@ -21,8 +21,8 @@
 
   /* ── Text hierarchy ── */
   --color-text-primary:   #EDEDEF;   /* warm near-white — less harsh than pure #fff */
-  --color-text-secondary: #8A8F98;   /* body, descriptions */
-  --color-text-muted:     #4A4D58;   /* labels, metadata, placeholders */
+  --color-text-secondary: #A1A6B0;   /* body, descriptions */
+  --color-text-muted:     #7C8190;   /* labels, metadata, placeholders */
   --color-text-disabled:  #2E3140;   /* disabled states */
 
   /* ── Accent — Violet (brand differentiator from v2's GitHub blue) ── */

@@ -35,7 +35,7 @@ function FlowDiagram({ flow }: { flow: FlowNode[] }) {
                   variants={lineVariants}
                   custom={i}
                 />
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-[--color-text-muted] lg:text-center">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-(--color-text-muted) lg:text-center">
                   <span className="text-sm text-accent lg:hidden">{node.both ? "↕" : "↓"} </span>
                   <span className="hidden text-sm text-accent lg:inline">{node.both ? "↔" : "→"} </span>
                   {node.edge}
@@ -43,7 +43,7 @@ function FlowDiagram({ flow }: { flow: FlowNode[] }) {
               </div>
             )}
             <m.div
-              className="rounded-xl border border-border-accent bg-accent-dim px-4 py-3 text-sm font-semibold text-[--color-text-primary] lg:flex lg:flex-[2] lg:items-center lg:justify-center lg:text-center"
+              className="rounded-xl border border-border-accent bg-accent-dim px-4 py-3 text-sm font-semibold text-(--color-text-primary) lg:flex lg:flex-[2] lg:items-center lg:justify-center lg:text-center"
               variants={nodeVariants}
               custom={i}
             >
@@ -62,8 +62,8 @@ function FlowDiagram({ flow }: { flow: FlowNode[] }) {
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="grid gap-2 border-t border-white/10 pt-4 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-6">
-      <dt className="text-xs font-bold uppercase tracking-[0.2em] text-[--color-text-muted]">{label}</dt>
-      <dd className="text-[clamp(0.9rem,1.3vw,1.05rem)] leading-relaxed text-[--color-text-secondary]">{children}</dd>
+      <dt className="text-xs font-bold uppercase tracking-[0.2em] text-(--color-text-muted)">{label}</dt>
+      <dd className="text-[clamp(0.9rem,1.3vw,1.05rem)] leading-relaxed text-(--color-text-secondary)">{children}</dd>
     </div>
   );
 }
@@ -71,14 +71,14 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 export default function ArchitectureSection() {
   return (
     <>
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-[--color-text-muted]">
+      <p className="text-xs font-bold uppercase tracking-[0.2em] text-(--color-text-muted)">
         03 — Architecture Notes
       </p>
 
       <hr className="border-t border-white/10" />
 
       <div>
-        <h2 className="text-[clamp(3rem,10vw,10rem)] font-black leading-[0.88] uppercase tracking-tight text-[--color-text-primary]">
+        <h2 className="text-[clamp(3rem,10vw,10rem)] font-black leading-[0.88] uppercase tracking-tight text-(--color-text-primary)">
           The method.<br />
           Applied.
         </h2>
@@ -90,13 +90,13 @@ export default function ArchitectureSection() {
         {architectureNotes.map((note, i) => (
           <li key={note.domain} className="flex flex-col gap-8 border-b border-white/10 py-10 first:pt-0">
             <div className="flex flex-col gap-3">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[--color-text-muted]">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-(--color-text-muted)">
                 {String(i + 1).padStart(2, "0")} — {note.domain}
               </p>
-              <h3 className="text-[clamp(1.5rem,3.5vw,3rem)] font-black leading-[1.05] tracking-tight text-[--color-text-primary]">
+              <h3 className="text-[clamp(1.5rem,3.5vw,3rem)] font-black leading-[1.05] tracking-tight text-(--color-text-primary)">
                 {note.title}
               </h3>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[--color-text-muted]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-(--color-text-muted)">
                 {note.stack.join(" / ")}
               </p>
             </div>

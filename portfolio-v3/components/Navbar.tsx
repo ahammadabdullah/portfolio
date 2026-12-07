@@ -26,7 +26,7 @@ export default function Navbar() {
           <li>
             <a
               href="#about"
-              className="text-sm font-medium text-[--color-text-secondary] hover:text-[--color-text-primary] transition-colors duration-200"
+              className="text-sm font-medium text-(--color-text-secondary) hover:text-(--color-text-primary) transition-colors duration-200"
             >
               About
             </a>
@@ -38,14 +38,14 @@ export default function Navbar() {
           href="https://wa.me/880140453183"
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden md:inline-flex items-center gap-2 bg-[--color-accent] hover:bg-[--color-accent-light] text-white text-sm font-medium px-5 py-2 rounded-full transition-colors duration-200"
+          className="hidden md:inline-flex items-center gap-2 bg-(--color-accent) hover:bg-(--color-accent-light) text-white text-sm font-medium px-5 py-2 rounded-full transition-colors duration-200"
         >
           Let&apos;s talk
         </a>
 
         {/* Mobile toggle */}
         <button
-          className="md:hidden text-[--color-text-secondary] hover:text-[--color-text-primary] transition-colors"
+          className="md:hidden text-(--color-text-secondary) hover:text-(--color-text-primary) transition-colors"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
         >
@@ -58,14 +58,14 @@ export default function Navbar() {
         initial={false}
         animate={{ height: mobileOpen ? "auto" : 0, opacity: mobileOpen ? 1 : 0 }}
         transition={{ duration: 0.25 }}
-        className="md:hidden overflow-hidden bg-[--color-surface] border-b border-[--color-border-subtle]"
+        className="md:hidden overflow-hidden bg-(--color-surface) border-b border-(--color-border-subtle)"
       >
         <ul className="px-6 py-4 flex flex-col gap-4">
           <li>
             <a
               href="#about"
               onClick={() => setMobileOpen(false)}
-              className="text-base font-medium block text-[--color-text-secondary] transition-colors duration-200"
+              className="text-base font-medium block text-(--color-text-secondary) transition-colors duration-200"
             >
               About
             </a>
@@ -76,7 +76,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex bg-[--color-accent] text-white text-sm font-medium px-5 py-2 rounded-full"
+              className="inline-flex bg-(--color-accent) text-white text-sm font-medium px-5 py-2 rounded-full"
             >
               Let&apos;s talk
             </a>

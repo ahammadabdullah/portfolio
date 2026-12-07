@@ -21,14 +21,14 @@ const steps = [
 export default function ApproachSection() {
   return (
     <>
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-[--color-text-muted]">
+      <p className="text-xs font-bold uppercase tracking-[0.2em] text-(--color-text-muted)">
         02 — The Method
       </p>
 
       <hr className="border-t border-white/10" />
 
       <div>
-        <h2 className="text-[clamp(3rem,10vw,10rem)] font-black leading-[0.88] uppercase tracking-tight text-[--color-text-primary]">
+        <h2 className="text-[clamp(3rem,10vw,10rem)] font-black leading-[0.88] uppercase tracking-tight text-(--color-text-primary)">
           Architect.<br />
           Generate.<br />
           Review.
@@ -37,7 +37,7 @@ export default function ApproachSection() {
 
       <hr className="border-t border-white/10" />
 
-      <p className="max-w-[50ch] text-[clamp(1rem,2vw,1.5rem)] font-normal leading-relaxed text-[--color-text-secondary]">
+      <p className="max-w-[50ch] text-[clamp(1rem,2vw,1.5rem)] font-normal leading-relaxed text-(--color-text-secondary)">
         The judgment layer AI can&apos;t provide. Applied across 10+ projects — insurance platforms, SaaS tools, Electron apps, AI boilerplates.
       </p>
 
@@ -46,10 +46,10 @@ export default function ApproachSection() {
       <div className="flex flex-wrap gap-[3vw]">
         {steps.map((step) => (
           <div key={step.number} className="min-w-[200px] flex-1">
-            <p className="mb-2 text-sm font-bold uppercase tracking-wider text-[--color-text-primary]">
+            <p className="mb-2 text-sm font-bold uppercase tracking-wider text-(--color-text-primary)">
               {step.number} — {step.label}
             </p>
-            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed text-[--color-text-secondary] opacity-75">
+            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed text-(--color-text-secondary) opacity-75">
               {step.body}
             </p>
           </div>

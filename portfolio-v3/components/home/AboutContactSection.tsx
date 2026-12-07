@@ -14,14 +14,14 @@ const socials = [
 export default function AboutContactSection() {
   return (
     <>
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-[--color-text-muted]">
+      <p className="text-xs font-bold uppercase tracking-[0.2em] text-(--color-text-muted)">
         06 — Who I Am
       </p>
 
       <hr className="border-t border-white/10" />
 
       <div>
-        <h2 className="text-[clamp(3rem,10vw,10rem)] font-black leading-[0.88] uppercase tracking-tight text-[--color-text-primary]">
+        <h2 className="text-[clamp(3rem,10vw,10rem)] font-black leading-[0.88] uppercase tracking-tight text-(--color-text-primary)">
           Ahammad<br />
           Abdullah.
         </h2>
@@ -29,7 +29,7 @@ export default function AboutContactSection() {
 
       <hr className="border-t border-white/10" />
 
-      <p className="max-w-[50ch] text-[clamp(1rem,2vw,1.5rem)] font-normal leading-relaxed text-[--color-text-secondary]">
+      <p className="max-w-[50ch] text-[clamp(1rem,2vw,1.5rem)] font-normal leading-relaxed text-(--color-text-secondary)">
         {bio}
       </p>
 
@@ -40,16 +40,16 @@ export default function AboutContactSection() {
           <li key={`${job.company}-${job.duration}`}
             className="grid gap-2 border-b border-white/10 pb-5 mb-5 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-[3vw]">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-[--color-text-muted]">{job.duration}</p>
-              <p className="mt-1 text-sm font-bold uppercase tracking-wider text-[--color-text-primary]">{job.title}</p>
+              <p className="text-xs font-semibold uppercase tracking-widest text-(--color-text-muted)">{job.duration}</p>
+              <p className="mt-1 text-sm font-bold uppercase tracking-wider text-(--color-text-primary)">{job.title}</p>
               <p className="text-sm text-accent">{job.company}</p>
             </div>
             <div className="flex flex-col gap-3">
-              <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed text-[--color-text-secondary] opacity-75">
+              <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed text-(--color-text-secondary) opacity-75">
                 {job.description}
               </p>
               {job.outcomes && (
-                <ul className="list-disc pl-5 text-sm leading-relaxed text-[--color-text-secondary] opacity-75">
+                <ul className="list-disc pl-5 text-sm leading-relaxed text-(--color-text-secondary) opacity-75">
                   {job.outcomes.map((o) => <li key={o}>{o}</li>)}
                 </ul>
               )}
@@ -71,15 +71,15 @@ export default function AboutContactSection() {
               href={href}
               target={href.startsWith("mailto") ? undefined : "_blank"}
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-white/15 hover:border-accent text-[--color-text-secondary] hover:text-[--color-text-primary] text-sm font-medium px-5 py-2.5 rounded-full transition-colors duration-200"
+              className="inline-flex items-center gap-2 border border-white/15 hover:border-accent text-(--color-text-secondary) hover:text-(--color-text-primary) text-sm font-medium px-5 py-2.5 rounded-full transition-colors duration-200"
             >
               <Icon className="w-4 h-4" />
               {label}
             </a>
           ))}
         </div>
-        <span className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-[--color-text-muted]">
-          <span className="w-1.5 h-1.5 bg-[--color-clean-green] rounded-full animate-pulse" />
+        <span className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-semibold text-(--color-text-muted)">
+          <span className="w-1.5 h-1.5 bg-(--color-clean-green) rounded-full animate-pulse" />
           Available for projects · 2026
         </span>
       </div>

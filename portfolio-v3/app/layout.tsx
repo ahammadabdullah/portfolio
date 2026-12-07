@@ -146,7 +146,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
       </head>
-      <body className="bg-[--color-base] text-[--color-text-primary] min-h-screen">
+      <body className="bg-(--color-base) text-(--color-text-primary) min-h-screen">
         <MotionProvider>
           {children}
         </MotionProvider>
