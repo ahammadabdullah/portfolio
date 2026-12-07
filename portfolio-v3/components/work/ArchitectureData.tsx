@@ -1,5 +1,15 @@
+export interface FlowNode {
+  label: string;
+  /** label on the connector leading INTO this node */
+  edge?: string;
+  /** connector into this node is two-way */
+  both?: boolean;
+}
+
 export interface ArchitectureNote {
   domain: string;
+  flow: FlowNode[];
+  tradeoff: string;
   stack: string[];
   title: string;
   problem: string;
@@ -11,6 +21,14 @@ export interface ArchitectureNote {
 export const architectureNotes: ArchitectureNote[] = [
   {
     domain: "Insurance aggregation platform",
+    flow: [
+      { label: "Product schema" },
+      { label: "Form engine", edge: "fields · rules · branches" },
+      { label: "Multi-step UI", edge: "renders" },
+      { label: "Zustand store", edge: "persists", both: true },
+    ],
+    tradeoff:
+      "New field types or behaviours need engine work plus a schema change — more design up front than hand-building a single form.",
     stack: ["Next.js", "TypeScript", "Zustand"],
     title: "One form engine, every product.",
     problem:
@@ -24,6 +42,14 @@ export const architectureNotes: ArchitectureNote[] = [
   },
   {
     domain: "Desktop developer toolkit",
+    flow: [
+      { label: "Next.js UI (renderer)" },
+      { label: "IPC bridge", edge: "messages", both: true },
+      { label: "Electron main", edge: "messages", both: true },
+      { label: "Clipboard · file system", edge: "Node APIs" },
+    ],
+    tradeoff:
+      "Electron ships a full browser runtime, so the install is larger than a native app — the price of one codebase for web and desktop.",
     stack: ["Electron", "Next.js", "TypeScript"],
     title: "A web UI that ships as an offline desktop app.",
     problem:
@@ -37,6 +63,14 @@ export const architectureNotes: ArchitectureNote[] = [
   },
   {
     domain: "Multi-tenant digital storefront",
+    flow: [
+      { label: "Storefront" },
+      { label: "Supabase auth", edge: "session" },
+      { label: "RLS policies", edge: "per-store rules" },
+      { label: "Signed download URL", edge: "gated delivery" },
+    ],
+    tradeoff:
+      "Access rules live in SQL policies, not app code, so they need their own tests — a wrong policy fails quietly by returning nothing.",
     stack: ["Next.js", "Supabase", "Stripe"],
     title: "Isolation in the database, not the middleware.",
     problem:
