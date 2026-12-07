@@ -9,7 +9,7 @@ export default function CtaSection() {
         05 — Let&apos;s Work
       </p>
 
-      <hr className="border-none border-t border-white/20" />
+      <hr className="border-t border-white/20" />
 
       <div>
         <h2 className="text-[clamp(3rem,10vw,10rem)] font-black leading-[0.88] uppercase tracking-tight text-white">
@@ -19,7 +19,7 @@ export default function CtaSection() {
         </h2>
       </div>
 
-      <hr className="border-none border-t border-white/20" />
+      <hr className="border-t border-white/20" />
 
       <a
         href="https://wa.me/880140453183"

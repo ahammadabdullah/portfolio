@@ -25,7 +25,7 @@ export default function ApproachSection() {
         02 — The Method
       </p>
 
-      <hr className="border-none border-t border-white/10" />
+      <hr className="border-t border-white/10" />
 
       <div>
         <h2 className="text-[clamp(3rem,10vw,10rem)] font-black leading-[0.88] uppercase tracking-tight text-[--color-text-primary]">
@@ -35,13 +35,13 @@ export default function ApproachSection() {
         </h2>
       </div>
 
-      <hr className="border-none border-t border-white/10" />
+      <hr className="border-t border-white/10" />
 
       <p className="max-w-[50ch] text-[clamp(1rem,2vw,1.5rem)] font-normal leading-relaxed text-[--color-text-secondary]">
         The judgment layer AI can&apos;t provide. Applied across 10+ projects — insurance platforms, SaaS tools, Electron apps, AI boilerplates.
       </p>
 
-      <hr className="border-none border-t border-white/10" />
+      <hr className="border-t border-white/10" />
 
       <div className="flex flex-wrap gap-[3vw]">
         {steps.map((step) => (

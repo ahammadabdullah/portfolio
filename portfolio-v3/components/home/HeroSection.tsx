@@ -10,7 +10,7 @@ export default function HeroSection() {
         01 — Full Stack Developer
       </p>
 
-      <hr className="border-none border-t border-white/10" />
+      <hr className="border-t border-white/10" />
 
       <div>
         <m.h1
@@ -26,7 +26,7 @@ export default function HeroSection() {
         </m.h1>
       </div>
 
-      <hr className="border-none border-t border-white/10" />
+      <hr className="border-t border-white/10" />
 
       <div className="flex flex-col gap-8">
         <m.p

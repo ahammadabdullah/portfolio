@@ -93,7 +93,7 @@ export default function ProblemSection() {
         01 — The Problem
       </p>
 
-      <hr className="border-none border-t border-white/10" />
+      <hr className="border-t border-white/10" />
 
       <div>
         <h2 className="text-[clamp(3rem,10vw,10rem)] font-black leading-[0.88] uppercase tracking-tight text-[--color-text-primary]">
@@ -103,13 +103,13 @@ export default function ProblemSection() {
         </h2>
       </div>
 
-      <hr className="border-none border-t border-white/10" />
+      <hr className="border-t border-white/10" />
 
       <p className="max-w-[60ch] text-[clamp(1rem,2vw,1.5rem)] font-normal leading-relaxed text-[--color-text-secondary]">
         Your sprint velocity doubles. Your maintenance bill triples. Developers who ship AI output without review create a debt their clients pay for years.
       </p>
 
-      <hr className="border-none border-t border-white/10" />
+      <hr className="border-t border-white/10" />
 
       <div className="grid md:grid-cols-2 gap-5">
         <CodePanel lines={badCode} variant="bad" />
