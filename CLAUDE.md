@@ -19,7 +19,7 @@ Two independent Next.js apps, each with its own `package.json` and `node_modules
 | Next / React | 15.3 / 19.1 | 16.2 / 19.2 |
 | Tailwind | v3, `tailwind.config.ts` | v4, tokens in `app/globals.css` `@theme {}`, no config file |
 | Routes | `/`, `/about`, `/projects`, `/contact` | single page `/`, sections linked by `#anchor` |
-| Animation | Framer Motion + `react-intersection-observer` | Framer Motion + GSAP (`@gsap/react`) |
+| Animation | Framer Motion + `react-intersection-observer` | Framer Motion only (no GSAP — `doc/decisions.md` ADR-002) |
 | Icons | `react-icons` | `lucide-react` |
 | Contact | EmailJS form (env vars) | `mailto:` + WhatsApp links, no env vars |
 | Dev port | 3001 | 3002 (`PORT=3002 npm run dev`) |
@@ -36,7 +36,7 @@ npm run build  # Production build
 npm run lint   # ESLint
 ```
 
-No test suite configured in either app.
+No test suite configured in either app. v3 CI (`.github/workflows/portfolio-v3.yml`) runs typecheck, lint, build and `npm run check:bundle` (fails above 240 KB gzipped JS on the home page — raise the budget only on purpose).
 
 ## Shared conventions (both apps)
 
@@ -50,8 +50,9 @@ No test suite configured in either app.
 
 Positioning: aimed at CEOs/technical decision-makers burned by "AI slop" — pitches a developer who uses AI tools with judgment. Copy should stay business-facing, not dev-résumé-style.
 
-- `app/page.tsx` renders `components/home/HomePage.tsx`, which stacks sections inside `FlowSection` wrappers from `components/ui/story-scroll.tsx` (GSAP scroll storytelling): Hero → Problem → Approach → Architecture → Credibility → CTA → AboutContact.
+- `app/page.tsx` renders `components/home/HomePage.tsx`, which stacks sections inside `FlowSection` wrappers from `components/ui/story-scroll.tsx` (CSS `position: sticky` + Framer Motion `useScroll` stacked-card scroll): Hero → Problem → Approach → Architecture → DebugLog → Credibility → CTA → AboutContact.
 - Data: `components/work/ArchitectureData.tsx` (architecture write-ups for 4 current Rangs Group production systems — each with a `flow` diagram, decisions and a trade-off → `ArchitectureSection`; project names, links and screenshots are intentionally NOT shown), `components/about/AboutData.tsx` (`bio`, `experienceData` → AboutContact timeline, `skillsData` → Credibility stack rows, `aiToolsData`). No resume PDF anywhere — intentionally not published.
+- Decisions: `portfolio-v3/doc/decisions.md` (ADRs for the CSP, GSAP removal, JS budget, live stats, no project names). Add an ADR when making a choice with a real cost. Security headers incl. CSP + HSTS live in `next.config.ts`.
 - SEO: JSON-LD + metadata in `app/layout.tsx`, generated OG image `app/opengraph-image.tsx`, `robots.ts`, `sitemap.ts`, `manifest.ts`.
 - Theme: near-black backgrounds (`--color-base` `#050506`), violet accent (`--color-accent` `#7C3AED`). Fonts: Inter, Plus Jakarta Sans, JetBrains Mono via `next/font`.
 - `portfolio-v3/AGENTS.md` has more detail but its folder tree predates the single-page collapse (`about/`, `work/` pages no longer exist). Trust the code.
