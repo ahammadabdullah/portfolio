@@ -1,6 +1,7 @@
 "use client";
 
 import { bio, experienceData } from "@/components/about/AboutData";
+import SiteStats from "./SiteStats";
 import { GitFork, Mail, MessageCircle, ExternalLink } from "lucide-react";
 
 const socials = [
@@ -82,6 +83,10 @@ export default function AboutContactSection() {
           Available for projects · 2026
         </span>
       </div>
+
+      <hr className="border-t border-white/10" />
+
+      <SiteStats />
     </>
   );
 }
